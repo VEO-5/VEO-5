@@ -1,0 +1,55 @@
+name: Profile cards
+
+# Runs every day, by hand, and when profile/ changes (but not profile/cards/,
+# which this workflow itself commits - that keeps it from looping).
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch public GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run fetch
+
+      - name: Render cards and README
+        run: npm run render
+
+      - name: Commit if anything changed
+        run: |
+          if [ -z "$(git status --porcelain -- README.md profile/cards)" ]; then
+            echo "No changes - nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- README.md profile/cards
+          git commit -m "Update profile cards"
+          git push

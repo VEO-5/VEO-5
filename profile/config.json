@@ -1,0 +1,68 @@
+{
+  "username": "VEO-5",
+  "name": "Emmanuel Eromosele",
+  "headerName": "EMMA",
+  "role": "Full stack developer & motion designer",
+  "location": "",
+  "tagline": "building AI-powered products",
+  "about": [
+    { "message": "building Postcore, an AI content OS for social posts", "date": "now" },
+    { "message": "learning advanced systems architecture", "date": "this week" },
+    { "message": "shipped video_developer, my motion design portfolio", "date": "last month" },
+    { "message": "started building in public on GitHub", "date": "May 2025" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Python", "icon": "python" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "Clerk", "icon": "clerk" },
+    { "name": "Vercel", "icon": "vercel" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Claude", "icon": "claude" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+  "projects": [
+    {
+      "name": "Postcore",
+      "url": "https://github.com/VEO-5/Postcore",
+      "description": "AI content OS for planning, drafting and scheduling posts across social platforms.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Supabase", "AI"]
+    },
+    {
+      "name": "video_developer",
+      "url": "https://github.com/VEO-5/video_developer",
+      "description": "Portfolio for a motion designer and video developer working with SaaS, tech and AI startups.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Motion", "Portfolio"]
+    },
+    {
+      "name": "Student-Housing-Platform",
+      "url": "https://github.com/VEO-5/Student-Housing-Platform",
+      "description": "Proven, a G2-inspired research, review and comparison platform for student housing.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "InsForge", "shadcn/ui"]
+    },
+    {
+      "name": "Toolkit",
+      "url": "https://github.com/VEO-5/Toolkit",
+      "description": "AI engineering workflows for planning, designing, debugging, testing and shipping software.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "AI", "Workflows"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "handle": "@VEO-5", "url": "https://github.com/VEO-5", "icon": "github" },
+    { "label": "LinkedIn", "handle": "emmanuel-eromosele", "url": "https://www.linkedin.com/in/emmanuel-eromosele-046606318/", "icon": "linkedin" },
+    { "label": "X / Twitter", "handle": "@Emma_build", "url": "https://x.com/Emma_build", "icon": "x" },
+    { "label": "Email", "handle": "veomanuel@gmail.com", "url": "mailto:veomanuel@gmail.com", "icon": "mail" }
+  ]
+}
