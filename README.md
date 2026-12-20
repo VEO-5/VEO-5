@@ -38,14 +38,14 @@
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/static/light/stats.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/dark/stats.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/stats.svg">
-    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/stats.svg" alt="Stats card: 237 commits, 2 PRs, 0 issues, 2 stars, 20 repos in the last 12 months, shown as towers of stacked squares." width="49%">
+    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/stats.svg" alt="Stats card: 238 commits, 3 PRs, 0 issues, 2 stars, 20 repos in the last 12 months, shown as towers of stacked squares." width="49%">
   </picture>
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/static/dark/languages.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/static/light/languages.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/dark/languages.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/languages.svg">
-    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/languages.svg" alt="Languages card: TypeScript 84%, CSS 8%, JavaScript 4%, HTML 4%. Each square in the 10 by 10 grid is one percent." width="49%">
+    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/languages.svg" alt="Languages card: TypeScript 79%, JavaScript 10%, CSS 7%, HTML 4%. Each square in the 10 by 10 grid is one percent." width="49%">
   </picture>
 </p>
 
@@ -55,7 +55,7 @@
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/static/light/streak.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/dark/streak.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg">
-    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg" alt="Contribution streak card: 602 contributions in the last year, current streak 166 days (Jul 7 - Dec 19, 2026), longest streak 166 days (Jul 7 - Dec 19, 2026)." width="100%">
+    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg" alt="Contribution streak card: 604 contributions in the last year, current streak 167 days (Jul 7 - Dec 20, 2026), longest streak 167 days (Jul 7 - Dec 20, 2026)." width="100%">
   </picture>
 </p>
 
