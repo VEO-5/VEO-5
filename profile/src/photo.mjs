@@ -1,19 +1,41 @@
 // Turns profile/avatar.jpg into a 40x40 grid: plain background cells become
 // "empty", face cells are ranked into 7 accent shades (0 = darkest, 6 = brightest).
+//
+// The crop is a square that holds the whole head (hairline, ears, chin) with a
+// ring of background around it, so the face reads clearly at README size instead
+// of filling the grid edge to edge. The GitHub avatar is a circle on dark
+// corners, so when the four corners of the image are near-black we treat
+// everything outside the inscribed circle as background too.
 
 import sharp from 'sharp';
 
 export const PHOTO_N = 40;
 
-// Square crop on the 460x460 GitHub avatar: hair line to chin, face centred.
-const CROP_AT_460 = { left: 92, top: 32, size: 270 };
+// Square crop on the 460x460 avatar: full head with margin above the hair,
+// beside the ears and below the chin, so the face is ~58% of the grid's width
+// and ~82% of its height instead of filling it edge to edge.
+const CROP_AT_460 = { left: 66, top: 10, size: 326 };
 
-export async function buildPhotoGrid(avatarPath) {
+async function cornerLuma(avatarPath, left, top, s = 6) {
+  const { data, info } = await sharp(avatarPath)
+    .extract({ left, top, width: s, height: s })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let sum = 0;
+  for (let i = 0; i < data.length; i += info.channels) {
+    sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  }
+  return sum / (data.length / info.channels) / 255;
+}
+
+export async function buildPhotoGrid(avatarPath, opts = {}) {
   const meta = await sharp(avatarPath).metadata();
   const k = meta.width / 460;
-  const left = Math.round(CROP_AT_460.left * k);
-  const top = Math.round(CROP_AT_460.top * k);
-  const size = Math.round(CROP_AT_460.size * k);
+  const crop = opts.crop || CROP_AT_460;
+  const left = Math.max(0, Math.round(crop.left * k));
+  const top = Math.max(0, Math.round(crop.top * k));
+  const size = Math.min(Math.round(crop.size * k), meta.width - left, meta.height - top);
   const { data } = await sharp(avatarPath)
     .extract({ left, top, width: size, height: size })
     .resize(PHOTO_N, PHOTO_N, { kernel: 'lanczos3' })
@@ -31,18 +53,63 @@ export async function buildPhotoGrid(avatarPath) {
     const [r, g, b] = rgb(i);
     return Math.max(r, g, b) - Math.min(r, g, b);
   };
-  // Bluish studio grey (and the white shirt, which reads as backdrop here).
+
+  // Is the source a circular avatar (dark corners outside an inscribed circle)?
+  let circular = false;
+  if (opts.forceCircular != null) {
+    circular = Boolean(opts.forceCircular);
+  } else {
+    const s = Math.max(4, Math.round(6 * k));
+    const corners = await Promise.all([
+      cornerLuma(avatarPath, 1, 1, s),
+      cornerLuma(avatarPath, meta.width - s - 1, 1, s),
+      cornerLuma(avatarPath, 1, meta.height - s - 1, s),
+      cornerLuma(avatarPath, meta.width - s - 1, meta.height - s - 1, s),
+    ]);
+    circular = Math.max(...corners) < 0.3;
+  }
+
+  // Cells whose centre falls outside the inscribed circle are background.
+  const outside = new Uint8Array(N * N);
+  if (circular) {
+    const cx = meta.width / 2;
+    const cy = meta.height / 2;
+    const radius = Math.min(meta.width, meta.height) / 2 - 0.5;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const px = left + ((c + 0.5) * size) / N;
+        const py = top + ((r + 0.5) * size) / N;
+        if (Math.hypot(px - cx, py - cy) > radius) outside[r * N + c] = 1;
+      }
+    }
+  }
+
+  // Plain backdrop detection: neutral, slightly cool and not dark. The studio
+  // grey behind the head runs from ~0.4 luma at the top to ~0.7 lower down, so
+  // this is a range rather than one colour. The white shirt is neutral and cool
+  // too, so it empties out with the backdrop - leaving just the head and neck.
+  // A plain backdrop in another colour is still caught by matching the sampled
+  // top-border colour.
+  const topRef = [];
+  for (let c = 0; c < N; c++) {
+    if (outside[c]) continue;
+    const [r, g, b] = rgb(c);
+    if (lumSrgb(c) > 0.25) topRef.push([r, g, b]);
+  }
+  topRef.sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]));
+  const bgRef = topRef.length ? topRef[Math.floor(topRef.length / 2)] : null;
   const lightBackdrop = (i) => {
-    const [r, , b] = rgb(i);
-    return lumSrgb(i) > 0.5 && chroma(i) < 0.15 && b >= r - 0.02;
+    const [r, g, b] = rgb(i);
+    const l = lumSrgb(i);
+    if (l > 0.30 && chroma(i) < 0.17 && b >= r - 0.03) return true;
+    return (
+      bgRef != null &&
+      Math.abs(r - bgRef[0]) < 0.055 &&
+      Math.abs(g - bgRef[1]) < 0.055 &&
+      Math.abs(b - bgRef[2]) < 0.055
+    );
   };
-  // Dark arcs in the top corners of the circular GitHub avatar.
-  const darkCorner = (i) => {
-    const row = Math.floor(i / N);
-    const col = i % N;
-    return lumSrgb(i) < 0.34 && row < 10 && (col < 10 || col > N - 11);
-  };
-  const backdropLike = (i) => lightBackdrop(i) || darkCorner(i);
+  const backdropLike = (i) => outside[i] === 1 || lightBackdrop(i);
 
   // Flood fill from every border cell that looks like backdrop.
   const empty = new Uint8Array(N * N);
@@ -119,5 +186,5 @@ export async function buildPhotoGrid(avatarPath) {
 
   const emptyCount = cells.reduce((n, v) => n + (v < 0 ? 1 : 0), 0);
   const used = new Set([...cells].filter((v) => v >= 0));
-  return { n: N, cells, emptyCount, shadesUsed: used.size };
+  return { n: N, cells, emptyCount, shadesUsed: used.size, circular };
 }
