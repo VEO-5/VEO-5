@@ -55,7 +55,7 @@
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/static/light/streak.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/dark/streak.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg">
-    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg" alt="Contribution streak card: 635 contributions in the last year, current streak 1 days (Dec 24, 2026), longest streak 167 days (Jul 7 - Dec 20, 2026)." width="100%">
+    <img src="https://raw.githubusercontent.com/VEO-5/VEO-5/main/profile/cards/light/streak.svg" alt="Contribution streak card: 635 contributions in the last year, no current streak, longest streak 167 days (Jul 7 - Dec 20, 2026)." width="100%">
   </picture>
 </p>
 
